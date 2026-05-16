@@ -294,8 +294,8 @@ def main():
 
                 # Extract skills
                 resume_skills_dict = skill_extractor.extract_skills(resume_text)
-                resume_skills = skill_extractor.extract_all_skills(resume_text)
-                job_skills = skill_extractor.extract_all_skills(job_description)
+                resume_skills = skill_extractor.extract_skills(resume_text)
+                job_skills = skill_extractor.extract_skills(job_description)
 
                 # Calculate ATS score
                 ats_result = ats_scorer.calculate_ats_score(resume_text, job_description)
