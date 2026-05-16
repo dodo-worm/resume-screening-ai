@@ -46,8 +46,8 @@ class ATSScorer:
             Dictionary containing score and detailed breakdown
         """
         # Extract skills from both texts
-        resume_skills = self.skill_extractor.extract_all_skills(resume_text)
-        job_skills = self.skill_extractor.extract_all_skills(job_description)
+        resume_skills = self.skill_extractor.extract_skills(resume_text)
+        job_skills = self.skill_extractor.extract_skills(job_description)
 
         skill_comparison = self.skill_extractor.compare_skills(resume_skills, job_skills)
 
@@ -313,8 +313,8 @@ class ATSScorer:
         result = self.calculate_ats_score(resume_text, job_description)
 
         # Add more detailed analysis
-        resume_skills = self.skill_extractor.extract_all_skills(resume_text)
-        job_skills = self.skill_extractor.extract_all_skills(job_description)
+        resume_skills = self.skill_extractor.extract_skills(resume_text)
+        job_skills = self.skill_extractor.extract_skills(job_description)
 
         # Categorize skills by importance
         resume_critical = [s for s in resume_skills if s.lower() in self.critical_skills]
